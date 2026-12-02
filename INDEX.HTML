@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivekanand House | Sports Meet 2026-27</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0b1020;
+  color:white;
+}
+header{
+  text-align:center;
+  padding:35px 15px 25px;
+  background:linear-gradient(135deg,#171c3b,#56216f,#9b286d);
+}
+header h1{margin:0 0 10px;font-size:clamp(25px,5vw,42px)}
+header p{margin:0;color:#e8dcf5}
+.controls{
+  max-width:1200px;
+  margin:22px auto;
+  padding:0 15px;
+}
+#search{
+  width:100%;
+  padding:14px;
+  border:1px solid #3d4662;
+  border-radius:12px;
+  background:#171d30;
+  color:white;
+  font-size:16px;
+}
+#status{text-align:center;color:#b9c2d9;margin:18px}
+.gallery{
+  max-width:1400px;
+  padding:0 15px 35px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:18px;
+}
+.photo{
+  background:#171d30;
+  border:1px solid #29334d;
+  border-radius:13px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .2s,border-color .2s;
+}
+.photo:hover{transform:translateY(-4px);border-color:#d28cff}
+.photo img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+  background:#202941;
+}
+.caption{
+  padding:12px;
+  font-size:13px;
+  overflow-wrap:anywhere;
+  color:#e3e7f3;
+}
+#viewer{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:rgba(0,0,0,.94);
+  align-items:center;
+  justify-content:center;
+  padding:55px 15px;
+}
+#viewer.open{display:flex}
+#largeImage{
+  max-width:100%;
+  max-height:78vh;
+  object-fit:contain;
+}
+#close,#prev,#next{
+  position:absolute;
+  border:0;
+  border-radius:50%;
+  width:44px;height:44px;
+  background:#252b40;
+  color:white;
+  font-size:24px;
+  cursor:pointer;
+}
+#close{top:12px;right:15px}
+#prev{left:12px;top:50%}
+#next{right:12px;top:50%}
+#imageName{
+  position:absolute;
+  bottom:14px;
+  text-align:center;
+  max-width:80%;
+  overflow-wrap:anywhere;
+  color:white;
+}
+footer{text-align:center;padding:20px;color:#8994b0;font-size:12px}
+@media(max-width:500px){
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .photo img{height:145px}
+  .caption{padding:9px;font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Vivekanand House</h1>
+  <p>DAV Gyanodaya Vidya Mandir · Annual Sports Meet 2026–27</p>
+</header>
+
+<div class="controls">
+  <input id="search" type="search"
+         placeholder="Search photos by filename..."
+         aria-label="Search photos">
+</div>
+
+<p id="status">Loading photos...</p>
+<main class="gallery" id="gallery"></main>
+
+<div id="viewer" role="dialog" aria-modal="true"
+     aria-label="Photo viewer">
+  <button id="close" aria-label="Close">×</button>
+  <button id="prev" aria-label="Previous photo">‹</button>
+  <img id="largeImage" alt="">
+  <button id="next" aria-label="Next photo">›</button>
+  <div id="imageName"></div>
+</div>
+
+<footer>Vivekanand House · Sports Meet 2026–27</footer>
+
+<script>
+// ====== APNI REPOSITORY KI DETAILS BHAREIN ======
+const OWNER = "YOUR-GITHUB-USERNAME";
+const REPO = "YOUR-REPOSITORY-NAME";
+const BRANCH = "main";
+const FOLDER = "Vivekanand House";
+// ================================================
+
+const gallery = document.getElementById("gallery");
+const statusText = document.getElementById("status");
+const search = document.getElementById("search");
+const viewer = document.getElementById("viewer");
+const largeImage = document.getElementById("largeImage");
+const imageName = document.getElementById("imageName");
+
+let photos = [];
+let visiblePhotos = [];
+let currentIndex = 0;
+
+async function loadPhotos() {
+  try {
+    const path = FOLDER.split("/").map(encodeURIComponent).join("/");
+    const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}?ref=${encodeURIComponent(BRANCH)}`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(
+        response.status === 404
+          ? "Repository ya folder nahi mila. Settings check karein."
+          : response.status === 403
+          ? "GitHub API limit ho sakti hai. Kuch der baad try karein."
+          : "Photos load nahi hui. Repository settings check karein."
+      );
+    }
+
+    const files = await response.json();
+
+    photos = files
+      .filter(file =>
+        file.type === "file" &&
+        /\.(jpe?g|png|webp|gif|avif)$/i.test(file.name)
+      )
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    renderPhotos(photos);
+
+  } catch (error) {
+    statusText.textContent = error.message;
+  }
+}
+
+function renderPhotos(list) {
+  gallery.replaceChildren();
+  visiblePhotos = list;
+
+  statusText.textContent = list.length
+    ? `${list.length} photos found`
+    : "No photos found.";
+
+  list.forEach((photo, index) => {
+    const card = document.createElement("article");
+    card.className = "photo";
+    card.tabIndex = 0;
+
+    const img = document.createElement("img");
+    img.src = photo.download_url;
+    img.alt = photo.name;
+    img.loading = "lazy";
+
+    const caption = document.createElement("div");
+    caption.className = "caption";
+    caption.textContent = photo.name.replace(/\.[^.]+$/, "");
+
+    card.append(img, caption);
+
+    card.addEventListener("click", () => openViewer(index));
+    card.addEventListener("keydown", e => {
+      if (e.key === "Enter") openViewer(index);
+    });
+
+    gallery.appendChild(card);
+  });
+}
+
+search.addEventListener("input", () => {
+  const query = search.value.toLowerCase();
+  renderPhotos(photos.filter(p => p.name.toLowerCase().includes(query)));
+});
+
+function openViewer(index) {
+  currentIndex = index;
+  showCurrentPhoto();
+  viewer.classList.add("open");
+}
+
+function showCurrentPhoto() {
+  if (!visiblePhotos.length) return;
+  const photo = visiblePhotos[currentIndex];
+  largeImage.src = photo.download_url;
+  largeImage.alt = photo.name;
+  imageName.textContent =
+    `${photo.name} (${currentIndex + 1}/${visiblePhotos.length})`;
+}
+
+function closeViewer() {
+  viewer.classList.remove("open");
+  largeImage.src = "";
+}
+
+document.getElementById("close").onclick = closeViewer;
+
+document.getElementById("prev").onclick = () => {
+  currentIndex = (currentIndex - 1 + visiblePhotos.length)
+    % visiblePhotos.length;
+  showCurrentPhoto();
+};
+
+document.getElementById("next").onclick = () => {
+  currentIndex = (currentIndex + 1) % visiblePhotos.length;
+  showCurrentPhoto();
+};
+
+document.addEventListener("keydown", e => {
+  if (!viewer.classList.contains("open")) return;
+  if (e.key === "Escape") closeViewer();
+  if (e.key === "ArrowLeft")
+    document.getElementById("prev").click();
+  if (e.key === "ArrowRight")
+    document.getElementById("next").click();
+});
+
+loadPhotos();
+</script>
+
+</body>
+</html>
