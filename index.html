@@ -4,110 +4,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vivekanand House | Sports Meet 2026-27</title>
+
+<title>Vivekanand House | Annual Sports Meet 2026-27</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#0b1020;
-  color:white;
+* {
+  box-sizing: border-box;
 }
-header{
-  text-align:center;
-  padding:35px 15px 25px;
-  background:linear-gradient(135deg,#171c3b,#56216f,#9b286d);
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0b1020;
+  color: #ffffff;
 }
-header h1{margin:0 0 10px;font-size:clamp(25px,5vw,42px)}
-header p{margin:0;color:#e8dcf5}
-.controls{
-  max-width:1200px;
-  margin:22px auto;
-  padding:0 15px;
+
+header {
+  text-align: center;
+  padding: 35px 16px 30px;
+  background: linear-gradient(120deg, #201c45, #57216f, #90266d);
 }
-#search{
-  width:100%;
-  padding:14px;
-  border:1px solid #3d4662;
-  border-radius:12px;
-  background:#171d30;
-  color:white;
-  font-size:16px;
+
+header h1 {
+  margin: 0 0 12px;
+  font-size: clamp(27px, 5vw, 44px);
 }
-#status{text-align:center;color:#b9c2d9;margin:18px}
-.gallery{
-  max-width:1400px;
-  padding:0 15px 35px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  gap:18px;
+
+header p {
+  margin: 0;
+  color: #eadcf5;
+  line-height: 1.6;
 }
-.photo{
-  background:#171d30;
-  border:1px solid #29334d;
-  border-radius:13px;
-  overflow:hidden;
-  cursor:pointer;
-  transition:transform .2s,border-color .2s;
+
+.container {
+  max-width: 1450px;
+  margin: auto;
+  padding: 22px 18px 40px;
 }
-.photo:hover{transform:translateY(-4px);border-color:#d28cff}
-.photo img{
-  width:100%;
-  height:220px;
-  object-fit:cover;
-  display:block;
-  background:#202941;
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
 }
-.caption{
-  padding:12px;
-  font-size:13px;
-  overflow-wrap:anywhere;
-  color:#e3e7f3;
+
+#search {
+  flex: 1;
+  min-width: 200px;
+  padding: 14px 16px;
+  border: 1px solid #39435f;
+  border-radius: 12px;
+  background: #171d30;
+  color: white;
+  font-size: 16px;
+  outline: none;
 }
-#viewer{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:rgba(0,0,0,.94);
-  align-items:center;
-  justify-content:center;
-  padding:55px 15px;
+
+#search:focus {
+  border-color: #c084fc;
 }
-#viewer.open{display:flex}
-#largeImage{
-  max-width:100%;
-  max-height:78vh;
-  object-fit:contain;
+
+#refresh {
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #752bb5;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
 }
-#close,#prev,#next{
-  position:absolute;
-  border:0;
-  border-radius:50%;
-  width:44px;height:44px;
-  background:#252b40;
-  color:white;
-  font-size:24px;
-  cursor:pointer;
+
+#status {
+  text-align: center;
+  padding: 15px 8px;
+  color: #c4cbe0;
+  line-height: 1.7;
 }
-#close{top:12px;right:15px}
-#prev{left:12px;top:50%}
-#next{right:12px;top:50%}
-#imageName{
-  position:absolute;
-  bottom:14px;
-  text-align:center;
-  max-width:80%;
-  overflow-wrap:anywhere;
-  color:white;
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
-footer{text-align:center;padding:20px;color:#8994b0;font-size:12px}
-@media(max-width:500px){
-  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .photo img{height:145px}
-  .caption{padding:9px;font-size:11px}
+
+.photo {
+  min-width: 0;
+  background: #171d30;
+  border: 1px solid #29334d;
+  border-radius: 13px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .2s, border-color .2s;
+}
+
+.photo:hover {
+  transform: translateY(-4px);
+  border-color: #c084fc;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background: #202941;
+}
+
+.caption {
+  padding: 12px;
+  font-size: 13px;
+  color: #e5e7f3;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #b9c2d9;
+  padding: 35px 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 12px;
+  color: #9ca8c1;
+  font-size: 13px;
+}
+
+/* Fullscreen photo viewer */
+#viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, .96);
+  align-items: center;
+  justify-content: center;
+  padding: 60px 55px;
+}
+
+#viewer.open {
+  display: flex;
+}
+
+#largeImage {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+}
+
+.viewer-button {
+  position: absolute;
+  border: 0;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: #252b40;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+#close {
+  top: 14px;
+  right: 14px;
+}
+
+#prev {
+  left: 10px;
+  top: 50%;
+}
+
+#next {
+  right: 10px;
+  top: 50%;
+}
+
+#imageName {
+  position: absolute;
+  bottom: 15px;
+  text-align: center;
+  max-width: 85%;
+  overflow-wrap: anywhere;
+  color: white;
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .container {
+    padding: 16px 10px 28px;
+  }
+
+  .photo img {
+    height: 160px;
+  }
+
+  .caption {
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  #viewer {
+    padding: 55px 45px;
+  }
+}
+
+@media (max-width: 360px) {
+  .photo img {
+    height: 130px;
+  }
 }
 </style>
 </head>
@@ -116,132 +233,249 @@ footer{text-align:center;padding:20px;color:#8994b0;font-size:12px}
 
 <header>
   <h1>Vivekanand House</h1>
-  <p>DAV Gyanodaya Vidya Mandir · Annual Sports Meet 2026–27</p>
+  <p>DAV Gyanodaya Vidya Mandir</p>
+  <p>Annual Sports Meet 2026–27</p>
 </header>
 
-<div class="controls">
-  <input id="search" type="search"
-         placeholder="Search photos by filename..."
-         aria-label="Search photos">
-</div>
+<main class="container">
 
-<p id="status">Loading photos...</p>
-<main class="gallery" id="gallery"></main>
+  <div class="toolbar">
+    <input
+      type="search"
+      id="search"
+      placeholder="Search photos by filename..."
+      aria-label="Search photos"
+    >
+
+    <button id="refresh" type="button">
+      Refresh Photos
+    </button>
+  </div>
+
+  <div id="status" role="status">
+    Connecting to GitHub...
+  </div>
+
+  <section class="gallery" id="gallery"></section>
+
+</main>
+
+<footer>
+  Vivekanand House · Annual Sports Meet 2026–27
+</footer>
 
 <div id="viewer" role="dialog" aria-modal="true"
      aria-label="Photo viewer">
-  <button id="close" aria-label="Close">×</button>
-  <button id="prev" aria-label="Previous photo">‹</button>
+
+  <button class="viewer-button" id="close"
+          aria-label="Close photo">×</button>
+
+  <button class="viewer-button" id="prev"
+          aria-label="Previous photo">‹</button>
+
   <img id="largeImage" alt="">
-  <button id="next" aria-label="Next photo">›</button>
+
+  <button class="viewer-button" id="next"
+          aria-label="Next photo">›</button>
+
   <div id="imageName"></div>
 </div>
 
-<footer>Vivekanand House · Sports Meet 2026–27</footer>
-
 <script>
-// ====== APNI REPOSITORY KI DETAILS BHAREIN ======
-const OWNER = "YOUR-GITHUB-USERNAME";
-const REPO = "YOUR-REPOSITORY-NAME";
+/* ========== GITHUB SETTINGS ========== */
+
+const OWNER = "amans2423";
+const REPO = "VIVEKANAND-HOUSE-7";
 const BRANCH = "main";
 const FOLDER = "VIVEKANAND HOUSE";
-// ================================================
+
+/* ==================================== */
 
 const gallery = document.getElementById("gallery");
-const statusText = document.getElementById("status");
-const search = document.getElementById("search");
+const statusBox = document.getElementById("status");
+const searchBox = document.getElementById("search");
+
 const viewer = document.getElementById("viewer");
 const largeImage = document.getElementById("largeImage");
 const imageName = document.getElementById("imageName");
 
-let photos = [];
-let visiblePhotos = [];
+let allPhotos = [];
+let displayedPhotos = [];
 let currentIndex = 0;
 
-async function loadPhotos() {
-  try {
-    const path = FOLDER.split("/").map(encodeURIComponent).join("/");
-    const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}?ref=${encodeURIComponent(BRANCH)}`;
+const imageExtensions =
+  /\.(jpg|jpeg|png|webp|gif|avif|bmp)$/i;
 
-    const response = await fetch(url);
+function encodedPath(path) {
+  return path
+    .split("/")
+    .map(part => encodeURIComponent(part))
+    .join("/");
+}
+
+async function loadPhotos() {
+  statusBox.textContent = "Loading photos from GitHub...";
+  gallery.replaceChildren();
+
+  try {
+    const apiURL =
+      `https://api.github.com/repos/${OWNER}/${REPO}` +
+      `/git/trees/${encodeURIComponent(BRANCH)}?recursive=1`;
+
+    const response = await fetch(apiURL);
 
     if (!response.ok) {
+      if (response.status === 404) {
+        throw new Error(
+          "Repository ya branch nahi mili. OWNER, REPO aur BRANCH check karein."
+        );
+      }
+
+      if (response.status === 403) {
+        throw new Error(
+          "GitHub API rate limit ho sakti hai. Kuch der baad try karein."
+        );
+      }
+
       throw new Error(
-        response.status === 404
-          ? "Repository ya folder nahi mila. Settings check karein."
-          : response.status === 403
-          ? "GitHub API limit ho sakti hai. Kuch der baad try karein."
-          : "Photos load nahi hui. Repository settings check karein."
+        `GitHub API error: ${response.status}. Dobara try karein.`
       );
     }
 
-    const files = await response.json();
+    const data = await response.json();
 
-    photos = files
+    if (data.truncated) {
+      throw new Error(
+        "Repository ki file list bahut badi hai. Photos ko alag repositories mein baantna padega."
+      );
+    }
+
+    // Folder ke andar aur uske subfolders ki photos dhoondhein.
+    const folderPrefix = FOLDER + "/";
+
+    allPhotos = data.tree
       .filter(file =>
-        file.type === "file" &&
-        /\.(jpe?g|png|webp|gif|avif)$/i.test(file.name)
+        file.type === "blob" &&
+        file.path.startsWith(folderPrefix) &&
+        imageExtensions.test(file.path)
       )
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) =>
+        a.path.localeCompare(b.path, undefined, {
+          numeric: true,
+          sensitivity: "base"
+        })
+      )
+      .map(file => ({
+        name: file.path.split("/").pop(),
+        path: file.path,
+        url:
+          `https://raw.githubusercontent.com/${OWNER}/${REPO}/` +
+          `${encodeURIComponent(BRANCH)}/${encodedPath(file.path)}`
+      }));
 
-    renderPhotos(photos);
+    if (allPhotos.length === 0) {
+      statusBox.textContent =
+        `No photos found in "${FOLDER}". ` +
+        "Folder ka exact naam aur uske andar image files check karein.";
+
+      return;
+    }
+
+    renderPhotos(allPhotos);
 
   } catch (error) {
-    statusText.textContent = error.message;
+    statusBox.textContent = error.message;
   }
 }
 
-function renderPhotos(list) {
+function renderPhotos(photos) {
   gallery.replaceChildren();
-  visiblePhotos = list;
+  displayedPhotos = photos;
 
-  statusText.textContent = list.length
-    ? `${list.length} photos found`
-    : "No photos found.";
+  statusBox.textContent = photos.length
+    ? `${photos.length} photos found`
+    : "No matching photos found.";
 
-  list.forEach((photo, index) => {
+  if (photos.length === 0) {
+    const message = document.createElement("div");
+    message.className = "empty";
+    message.textContent = "Try another search.";
+    gallery.appendChild(message);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  photos.forEach((photo, index) => {
     const card = document.createElement("article");
     card.className = "photo";
     card.tabIndex = 0;
 
     const img = document.createElement("img");
-    img.src = photo.download_url;
+    img.src = photo.url;
     img.alt = photo.name;
     img.loading = "lazy";
+    img.decoding = "async";
+
+    img.onerror = () => {
+      img.alt = "Image could not be loaded";
+      img.style.objectFit = "contain";
+    };
 
     const caption = document.createElement("div");
     caption.className = "caption";
-    caption.textContent = photo.name.replace(/\.[^.]+$/, "");
+    caption.textContent = photo.name;
 
     card.append(img, caption);
 
     card.addEventListener("click", () => openViewer(index));
-    card.addEventListener("keydown", e => {
-      if (e.key === "Enter") openViewer(index);
+
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openViewer(index);
+      }
     });
 
-    gallery.appendChild(card);
+    fragment.appendChild(card);
   });
+
+  gallery.appendChild(fragment);
 }
 
-search.addEventListener("input", () => {
-  const query = search.value.toLowerCase();
-  renderPhotos(photos.filter(p => p.name.toLowerCase().includes(query)));
+searchBox.addEventListener("input", () => {
+  const query = searchBox.value.trim().toLowerCase();
+
+  renderPhotos(
+    allPhotos.filter(photo =>
+      photo.name.toLowerCase().includes(query) ||
+      photo.path.toLowerCase().includes(query)
+    )
+  );
+});
+
+document.getElementById("refresh").addEventListener("click", () => {
+  loadPhotos();
 });
 
 function openViewer(index) {
+  if (!displayedPhotos.length) return;
+
   currentIndex = index;
   showCurrentPhoto();
   viewer.classList.add("open");
 }
 
 function showCurrentPhoto() {
-  if (!visiblePhotos.length) return;
-  const photo = visiblePhotos[currentIndex];
-  largeImage.src = photo.download_url;
+  if (!displayedPhotos.length) return;
+
+  const photo = displayedPhotos[currentIndex];
+
+  largeImage.src = photo.url;
   largeImage.alt = photo.name;
+
   imageName.textContent =
-    `${photo.name} (${currentIndex + 1}/${visiblePhotos.length})`;
+    `${photo.name} · ${currentIndex + 1} / ${displayedPhotos.length}`;
 }
 
 function closeViewer() {
@@ -249,26 +483,30 @@ function closeViewer() {
   largeImage.src = "";
 }
 
-document.getElementById("close").onclick = closeViewer;
+function movePhoto(direction) {
+  if (!displayedPhotos.length) return;
 
-document.getElementById("prev").onclick = () => {
-  currentIndex = (currentIndex - 1 + visiblePhotos.length)
-    % visiblePhotos.length;
+  currentIndex =
+    (currentIndex + direction + displayedPhotos.length) %
+    displayedPhotos.length;
+
   showCurrentPhoto();
-};
+}
 
-document.getElementById("next").onclick = () => {
-  currentIndex = (currentIndex + 1) % visiblePhotos.length;
-  showCurrentPhoto();
-};
+document.getElementById("close").addEventListener("click", closeViewer);
+document.getElementById("prev").addEventListener("click", () => movePhoto(-1));
+document.getElementById("next").addEventListener("click", () => movePhoto(1));
 
-document.addEventListener("keydown", e => {
+viewer.addEventListener("click", event => {
+  if (event.target === viewer) closeViewer();
+});
+
+document.addEventListener("keydown", event => {
   if (!viewer.classList.contains("open")) return;
-  if (e.key === "Escape") closeViewer();
-  if (e.key === "ArrowLeft")
-    document.getElementById("prev").click();
-  if (e.key === "ArrowRight")
-    document.getElementById("next").click();
+
+  if (event.key === "Escape") closeViewer();
+  if (event.key === "ArrowLeft") movePhoto(-1);
+  if (event.key === "ArrowRight") movePhoto(1);
 });
 
 loadPhotos();
